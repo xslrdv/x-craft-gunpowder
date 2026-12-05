@@ -16,7 +16,7 @@ As well as reliable methods to extract *Flint* from *Gravel* by washing it with 
   - Wash *Gravel* with a *Water Bucket* to extract *Flint* (x8) *(returns an empty bucket)*.
   - Sift *Gravel* with a *Shovel* to extract *Flint* (x1) *(consumes tool durability)*.
 
-* ***Note**: Any modded multi-tools (such as Paxels or Multitools using standard #c:tools/paxel or #c:tools/multitool tags) can also be used in place of a Pickaxe or Shovel.*
+* *Note: Any modded multi-tools (such as Paxels or Multitools using standard #c:tools/paxel or #c:tools/multitool tags) can also be used in place of a Pickaxe or Shovel, and any modded buckets using standard vanilla-compatible tags (such as #c:buckets/water) are supported as well.*
 
 ---
 
