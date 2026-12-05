@@ -4,12 +4,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.xslrdv.xcraftgunpowder.registry.ModRecipes;
+import com.xslrdv.xcraftgunpowder.registry.ModTags;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -86,12 +87,17 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
 
-            if (stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.SHOVELS)) {
+            if (stack.is(ModTags.PICKAXE_TOOLS) || stack.is(ModTags.SHOVEL_TOOLS)) {
                 ItemStack toolCopy = stack.copy();
-                int newDamage = toolCopy.getDamageValue() + 5;
 
-                if (newDamage < toolCopy.getMaxDamage()) {
-                    toolCopy.setDamageValue(newDamage);
+                if (!toolCopy.has(DataComponents.UNBREAKABLE)) {
+                    int newDamage = toolCopy.getDamageValue() + 1;
+
+                    if (newDamage < toolCopy.getMaxDamage()) {
+                        toolCopy.setDamageValue(newDamage);
+                        remaining.set(i, toolCopy);
+                    }
+                } else {
                     remaining.set(i, toolCopy);
                 }
             }

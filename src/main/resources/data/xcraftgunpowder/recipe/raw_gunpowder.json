@@ -5,7 +5,7 @@
     "minecraft:flint",
     "#minecraft:coals",
     "minecraft:bone_meal",
-    "#minecraft:pickaxes"
+    "#xcraftgunpowder:pickaxe_tools"
   ],
   "result": {
     "id": "xcraftgunpowder:raw_gunpowder",

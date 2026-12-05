@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "minecraft:gravel",
-    "#minecraft:shovels"
+    "#xcraftgunpowder:shovel_tools"
   ],
   "result": {
     "id": "minecraft:flint",
