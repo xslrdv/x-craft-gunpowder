@@ -38,8 +38,8 @@ As well as reliable methods to extract *Flint* from *Gravel* by washing it with 
 
 ## 🌐 Supported Languages
 
-* English (`en_us`)
-* German (`de_de`)
-* Polish (`pl_pl`)
-* Russian (`ru_ru`)
-* Ukrainian (`uk_ua`)
+* English
+* German
+* Polish
+* Russian
+* Ukrainian
