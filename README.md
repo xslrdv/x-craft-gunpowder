@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)
 
 
-A vanilla-friendly **Minecraft** mod for **NeoForge** that adds an alternative, balanced, and practical way to craft *Gunpowder* using early- and mid-game processing and basic resources. As well as reliable methods to extract *Flint* from *Gravel* by washing it with *water* or sifting it with a *shovel*.
+A vanilla-friendly **Minecraft** mod for **NeoForge** that adds an alternative, balanced, and practical way to craft *Gunpowder* using early- and mid-game processing and basic resources, as well as reliable methods to extract *Flint* from *Gravel* by washing it with *water* or sifting it with a *shovel*.
 
 ---
 
