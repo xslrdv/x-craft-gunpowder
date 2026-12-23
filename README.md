@@ -5,8 +5,7 @@
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)
 
 
-A vanilla-friendly **Minecraft** mod for **NeoForge** that introduces an alternative, balanced, and practical way to craft *Gunpowder* using early- and mid-game processing and basic resources.
-As well as reliable methods to extract *Flint* from *Gravel* by washing it with *water* or sifting it with a *shovel*.
+A vanilla-friendly **Minecraft** mod for **NeoForge** that adds an alternative, balanced, and practical way to craft *Gunpowder* using early- and mid-game processing and basic resources. As well as reliable methods to extract *Flint* from *Gravel* by washing it with *water* or sifting it with a *shovel*.
 
 ---
 
@@ -21,7 +20,7 @@ As well as reliable methods to extract *Flint* from *Gravel* by washing it with 
   * Wash *Gravel* with a *Water Bucket* to extract *Flint* (x8) *(returns an empty bucket)*.
   * Sift *Gravel* with a *Shovel* to extract *Flint* (x1) *(consumes tool durability)*.
 
-* *Note: Any modded multi-tools (such as Paxels or Multitools using standard #c:tools/paxel or #c:tools/multitool tags) can also be used in place of a Pickaxe or Shovel, and any modded buckets using standard vanilla-compatible tags (such as #c:buckets/water) are supported as well.*
+*Note: Any modded multi-tools (such as Paxels or Multitools using standard #c:tools/paxel or #c:tools/multitool tags) can also be used in place of a Pickaxe or Shovel, and any modded buckets using standard vanilla-compatible tags (such as #c:buckets/water) are supported as well.*
 
 ---
 
@@ -37,7 +36,7 @@ As well as reliable methods to extract *Flint* from *Gravel* by washing it with 
 ## 🛠️ Requirements
 
 1. **Minecraft**: `26.4.1`
-2. Mod Loader: **NeoForge** `26.4.1.3-beta`
+2. Mod Loader: **NeoForge** `26.4.1.3-beta+`
 
 ---
 
