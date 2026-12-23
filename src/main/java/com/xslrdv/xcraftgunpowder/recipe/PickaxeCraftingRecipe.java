@@ -24,7 +24,11 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.RecipeMatcher;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +49,8 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), recipe -> recipe.ingredients,
             PickaxeCraftingRecipe::new
     );
+
+    private static final int ENERGY_COST = 5; // For FE items, how much energy for one craft
 
     private final String group;
     private final CraftingBookCategory category;
@@ -67,6 +73,13 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (!stack.isEmpty()) {
+                if (stack.is(ModTags.PICKAXE_TOOLS) || stack.is(ModTags.SHOVEL_TOOLS)) {
+                    ItemAccess access = ItemAccess.forStack(stack);
+                    EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, access);
+                    if (energy != null && energy.getAmountAsInt() < ENERGY_COST) {
+                        return false;
+                    }
+                }
                 count++;
                 inputs.add(stack);
             }
@@ -90,15 +103,34 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
             if (stack.is(ModTags.PICKAXE_TOOLS) || stack.is(ModTags.SHOVEL_TOOLS)) {
                 ItemStack toolCopy = stack.copy();
 
-                if (!toolCopy.has(DataComponents.UNBREAKABLE)) {
-                    int newDamage = toolCopy.getDamageValue() + 1;
+                ItemAccess access = ItemAccess.forStack(toolCopy);
+                EnergyHandler energy = toolCopy.getCapability(Capabilities.Energy.ITEM, access);
+                if (energy != null) {
+                    // 1. Сначала пробуем штатно списать через extract (для обычных модов-батареек)
+                    int extracted;
+                    try (Transaction tx = Transaction.openRoot()) {
+                        extracted = energy.extract(ENERGY_COST, tx);
+                        if (extracted >= ENERGY_COST) {
+                            tx.commit();
+                        }
+                    }
 
+                    // 2. Если extract вернул 0 (как у receive-only Disintegrator),
+                    // дёргаем setDamageValue(current + 1) — ItemStackMixin в xintech
+                    // перехватит это, спишет энергию и НЕ запишет урон.
+                    if (extracted < ENERGY_COST) {
+                        toolCopy.setDamageValue(toolCopy.getDamageValue() + 1);
+                    }
+
+                    remaining.set(i, toolCopy);
+                } else if (!toolCopy.isDamageableItem() || toolCopy.has(DataComponents.UNBREAKABLE)) {
+                    remaining.set(i, toolCopy);
+                } else {
+                    int newDamage = toolCopy.getDamageValue() + 1;
                     if (newDamage < toolCopy.getMaxDamage()) {
                         toolCopy.setDamageValue(newDamage);
                         remaining.set(i, toolCopy);
                     }
-                } else {
-                    remaining.set(i, toolCopy);
                 }
             }
         }
