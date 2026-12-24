@@ -25,7 +25,6 @@
     "raw_assets": true,
     "run": true,
     "bin": true,
-    ".eclipse": true,
-    "xintech.mixins.json": true
+    ".eclipse": true
   }
 }

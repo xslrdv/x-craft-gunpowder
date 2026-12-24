@@ -11,14 +11,14 @@ A vanilla-friendly **Minecraft** mod for **NeoForge** that adds an alternative, 
 
 ## ✨ Features
 
+* **Flint Extraction**
+  * Wash *Gravel* with a *Water Bucket* to extract *Flint* (x8) *(returns an empty bucket)*.
+  * Sift *Gravel* with a *Shovel* to extract *Flint* (x1) *(consumes tool durability)*.
 * **Raw Gunpowder**
   * Combine *Flint*, *Coal* or *Charcoal*, *Bone Meal*, and a *Pickaxe* to craft *Raw Gunpowder* (x4) (consumes tool durability).
   * Dry *Raw Gunpowder* in a *Furnace*, *Smoker*, or *Blast Furnace* to obtain *Gunpowder*.
 * **Instant Gunpowder**
   * Combine *Flint*, *Coal* or *Charcoal*, *Redstone Dust*, and a *Pickaxe* to craft *Gunpowder* (x3) directly without drying (consumes tool durability).
-* **Flint Extraction**
-  * Wash *Gravel* with a *Water Bucket* to extract *Flint* (x8) *(returns an empty bucket)*.
-  * Sift *Gravel* with a *Shovel* to extract *Flint* (x1) *(consumes tool durability)*.
 
 *Note: Any modded multi-tools (such as Paxels or Multitools using standard #c:tools/paxel or #c:tools/multitool tags) can also be used in place of a Pickaxe or Shovel, and any modded buckets using standard vanilla-compatible tags (such as #c:buckets/water) are supported as well.*
 
