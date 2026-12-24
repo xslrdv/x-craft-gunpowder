@@ -33,21 +33,21 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PickaxeCraftingRecipe implements CraftingRecipe {
+public class ToolCraftingRecipe implements CraftingRecipe {
 
-    public static final MapCodec<PickaxeCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+    public static final MapCodec<ToolCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.optionalFieldOf("group", "").forGetter(recipe -> recipe.group),
             CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(recipe -> recipe.category),
             ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
             Ingredient.CODEC.listOf(1, 9).fieldOf("ingredients").forGetter(recipe -> recipe.ingredients)
-    ).apply(instance, PickaxeCraftingRecipe::new));
+    ).apply(instance, ToolCraftingRecipe::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, PickaxeCraftingRecipe> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, ToolCraftingRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, recipe -> recipe.group,
             CraftingBookCategory.STREAM_CODEC, recipe -> recipe.category,
             ItemStackTemplate.STREAM_CODEC, recipe -> recipe.result,
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), recipe -> recipe.ingredients,
-            PickaxeCraftingRecipe::new
+            ToolCraftingRecipe::new
     );
 
     private static final int ENERGY_COST = 5; // For FE items, how much energy for one craft
@@ -58,7 +58,7 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
     private final List<Ingredient> ingredients;
     private PlacementInfo placementInfo;
 
-    public PickaxeCraftingRecipe(String group, CraftingBookCategory category, ItemStackTemplate result, List<Ingredient> ingredients) {
+    public ToolCraftingRecipe(String group, CraftingBookCategory category, ItemStackTemplate result, List<Ingredient> ingredients) {
         this.group = group;
         this.category = category;
         this.result = result;
@@ -177,6 +177,6 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
 
     @Override
     public RecipeSerializer<? extends CraftingRecipe> getSerializer() {
-        return ModRecipes.PICKAXE_SHAPELESS_SERIALIZER.get();
+        return ModRecipes.TOOL_SHAPELESS_SERIALIZER.get();
     }
 }

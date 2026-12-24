@@ -1,6 +1,6 @@
 package com.xslrdv.xcraftgunpowder.mixin;
 
-import com.xslrdv.xcraftgunpowder.recipe.PickaxeCraftingRecipe;
+import com.xslrdv.xcraftgunpowder.recipe.ToolCraftingRecipe;
 import com.xslrdv.xcraftgunpowder.registry.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.recipebook.PlaceRecipeHelper;
@@ -44,7 +44,7 @@ public abstract class ServerPlaceRecipeMixin<I extends RecipeInput, R extends Re
             StackedItemContents availableItems,
             CallbackInfo ci
     ) {
-        if (!(recipe.value() instanceof PickaxeCraftingRecipe)) {
+        if (!(recipe.value() instanceof ToolCraftingRecipe)) {
             return;
         }
 
