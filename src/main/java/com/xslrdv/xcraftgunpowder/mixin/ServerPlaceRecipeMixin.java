@@ -48,7 +48,7 @@ public abstract class ServerPlaceRecipeMixin<I extends RecipeInput, R extends Re
             return;
         }
 
-        // Получаем 1 набор ингредиентов (проверяем, что рецепт вообще можно скрафтить хотя бы 1 раз)
+		// Obtain 1 set of ingredients (verify that the recipe can actually be crafted at least once)
         List<Holder<Item>> itemsUsedPerIngredient = new ArrayList<>();
         if (!availableItems.canCraft(recipe.value(), 1, itemsUsedPerIngredient::add)) {
             return;
@@ -56,7 +56,7 @@ public abstract class ServerPlaceRecipeMixin<I extends RecipeInput, R extends Re
 
         boolean recipeMatchesPlaced = this.menu.recipeMatches(recipe);
 
-        // Определяем, сколько предметов хотим положить для ОБЫЧНЫХ (не-инструментальных) слотов
+        // Determine how many items you want to place in the REGULAR (non-tool) slots
         int targetConsumableAmount;
         if (this.useMaxItems) {
             targetConsumableAmount = xcraftgunpowder$calcMaxConsumable(itemsUsedPerIngredient);
@@ -73,14 +73,14 @@ public abstract class ServerPlaceRecipeMixin<I extends RecipeInput, R extends Re
             targetConsumableAmount = 1;
         }
 
-        // Ограничиваем количеством доступных предметов в инвентаре и сетке
+        // We limit this based on the number of items available in the inventory and the grid
         int maxAvailable = xcraftgunpowder$calcMaxConsumable(itemsUsedPerIngredient);
         int finalAmount = Math.min(targetConsumableAmount, maxAvailable);
         if (finalAmount <= 0) {
             return;
         }
 
-        // Если сетка уже совпадает, а увеличить количество некуда — ничего не делаем
+        // If the grid already matches and there’s no room to increase the number of elements, we do nothing
         if (recipeMatchesPlaced && !this.useMaxItems && finalAmount < targetConsumableAmount) {
             return;
         }
@@ -135,7 +135,7 @@ public abstract class ServerPlaceRecipeMixin<I extends RecipeInput, R extends Re
                     totalInInv += invStack.getCount();
                 }
             }
-            // Учитываем и то, что сейчас лежит в сетке (clearGrid вернёт это в инвентарь)
+            // What is currently in the grid (clearGrid will return this to the inventory)
             for (Slot slot : this.inputGridSlots) {
                 ItemStack gridStack = slot.getItem();
                 if (!gridStack.isEmpty() && gridStack.is(holder)) {

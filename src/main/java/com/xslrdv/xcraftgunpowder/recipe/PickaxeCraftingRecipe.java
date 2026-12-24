@@ -106,7 +106,7 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
                 ItemAccess access = ItemAccess.forStack(toolCopy);
                 EnergyHandler energy = toolCopy.getCapability(Capabilities.Energy.ITEM, access);
                 if (energy != null) {
-                    // 1. Сначала пробуем штатно списать через extract (для обычных модов-батареек)
+                    // First, we try to process the write-off in the standard way using extract FE
                     int extracted;
                     try (Transaction tx = Transaction.openRoot()) {
                         extracted = energy.extract(ENERGY_COST, tx);
@@ -115,9 +115,8 @@ public class PickaxeCraftingRecipe implements CraftingRecipe {
                         }
                     }
 
-                    // 2. Если extract вернул 0 (как у receive-only Disintegrator),
-                    // дёргаем setDamageValue(current + 1) — ItemStackMixin в xintech
-                    // перехватит это, спишет энергию и НЕ запишет урон.
+                    // If extract return 0, call setDamageValue(current + 1) in ItemStackMixin,
+                    // it will intercept this, drain the energy FE, and NOT register the damage
                     if (extracted < ENERGY_COST) {
                         toolCopy.setDamageValue(toolCopy.getDamageValue() + 1);
                     }
